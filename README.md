@@ -9,4 +9,4 @@
 ## Viewing the report
 فایل اصلی گزارش: [Conversational-BI-Test-Report.html](Conversational-BI-Test-Report.html) — دانلود کنید و در مرورگر باز کنید.
 
-**Confidential — Internal Use Only**
+**Live Web Version:** https://alinazarizadeh.github.io/Conversational-BI-Test-Report/
