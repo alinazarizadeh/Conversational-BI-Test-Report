@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گزارش مدیریتی تست و ارزیابی — Conversational BI</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#fff;--ink:#1e2433;--ink-soft:#5a6478;
+  --primary:#3b5bfd;--primary-dark:#2a44c9;--primary-soft:#e8edff;
+  --green:#0d9668;--green-soft:#e2f8f1;
+  --amber:#d97706;--amber-soft:#fff4de;
+  --rose:#e11d48;--rose-soft:#ffe9ee;
+  --slate:#64748b;--slate-soft:#eef1f6;
+  --line:#e5e9f2;--shadow:0 8px 28px rgba(30,41,74,.08);--radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:2;font-size:15.5px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 70px}
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.sec-num{min-width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(59,91,253,.35)}
+.sec-num.blue{background:linear-gradient(135deg,var(--primary),#6f8bff)}
+.sec-num.red{background:linear-gradient(135deg,#be123c,#f43f5e);box-shadow:0 6px 16px rgba(225,29,72,.3)}
+.sec-num.green{background:linear-gradient(135deg,#059669,#34d399);box-shadow:0 6px 16px rgba(13,150,104,.3)}
+.sec-num.amber{background:linear-gradient(135deg,#b45309,#fbbf24);box-shadow:0 6px 16px rgba(217,119,6,.3)}
+.sec-head h2{font-size:23px;font-weight:800}
+.sec-head .en{font-size:12.5px;color:var(--ink-soft);font-weight:400;display:block;margin-top:-4px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 32px;border:1px solid var(--line)}
+.card p{margin-bottom:12px;color:#3d4557}
+.card p:last-child{margin-bottom:0}
+
+/* ===== Hero ===== */
+.hero{
+  background:
+    radial-gradient(900px 450px at 88% -10%,rgba(244,63,94,.35),transparent 60%),
+    radial-gradient(800px 460px at 10% -20%,rgba(59,91,253,.45),transparent 60%),
+    linear-gradient(135deg,#141a2e 0%,#1d2749 60%,#232f5c 100%);
+  color:#fff;padding:62px 22px 54px;
+}
+.hero-inner{max-width:1060px;margin:0 auto}
+.hero .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.hero .badge.crit{background:rgba(244,63,94,.25);border-color:rgba(244,63,94,.5)}
+.hero h1{font-size:31px;font-weight:800;margin-bottom:8px}
+.hero .sub{font-size:16.5px;color:#c6cdea;font-weight:300}
+.hero .status-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:30px}
+.hero .st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:12px 16px}
+.hero .st .k{font-size:11.5px;color:#9db1f5}
+.hero .st .v{font-size:16px;font-weight:800}
+.hero .st .v.bad{color:#ff8aa5}
+
+/* ===== KPI cards ===== */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:52px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+.kpi .num{font-size:32px;font-weight:800;line-height:1.3}
+.kpi .lbl{font-size:13px;color:var(--ink-soft)}
+.kpi.k-blue .num{color:var(--primary-dark)}
+.kpi.k-rose .num{color:var(--rose)}
+.kpi.k-green .num{color:var(--green)}
+.kpi.k-slate .num{color:var(--slate)}
+.kpi.k-amber .num{color:var(--amber)}
+
+/* ===== Donut & legend ===== */
+.charts{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{
+  width:210px;height:210px;border-radius:50%;position:relative;
+  background:conic-gradient(var(--rose) 0 72.7%,var(--green) 72.7% 86.4%,var(--slate) 86.4% 100%);
+}
+.donut::after{content:"";position:absolute;inset:52px;background:var(--surface);border-radius:50%}
+.donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.donut .center .big{font-size:30px;font-weight:800;color:var(--rose)}
+.donut .center .small{font-size:12px;color:var(--ink-soft)}
+.legend{display:flex;flex-direction:column;gap:12px}
+.lg-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.lg-item .sq{width:14px;height:14px;border-radius:4px;flex-shrink:0}
+.lg-item .t{font-size:14.5px;font-weight:600}
+.lg-item .n{margin-right:auto;font-size:18px;font-weight:800}
+.lg-item .p{font-size:12px;color:var(--ink-soft)}
+
+/* ===== Category stacked bars ===== */
+.catbars{display:flex;flex-direction:column;gap:14px}
+.catrow .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.catrow .t b{font-weight:700}
+.catrow .t span{color:var(--ink-soft);font-size:12.5px}
+.stack{display:flex;height:14px;border-radius:8px;overflow:hidden;background:#e9edf6}
+.stack i{display:block;height:100%}
+.s-fail{background:var(--rose)}
+.s-pass{background:var(--green)}
+.s-nt{background:var(--slate)}
+.stack-lbl{font-size:11.5px;color:var(--ink-soft);margin-top:3px}
+
+/* ===== Pattern cards ===== */
+.patterns{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pattern{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 3px 12px rgba(30,41,74,.05);border-top:4px solid var(--pc)}
+.pattern .cnt{display:inline-block;background:var(--pc-soft);color:var(--pc-t);border-radius:999px;padding:1px 14px;font-size:12.5px;font-weight:800;margin-bottom:10px}
+.pattern h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.pattern p{font-size:13.5px;color:#4a5266;line-height:1.9}
+
+/* ===== Tables ===== */
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:linear-gradient(135deg,#232f5c,#3b5bfd);color:#fff;padding:10px 14px;text-align:right;font-weight:600;font-size:13px}
+thead th:first-child{border-radius:0 10px 10px 0}
+thead th:last-child{border-radius:10px 0 0 10px}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f8faff}
+tbody tr:hover{background:var(--primary-soft)}
+tbody tr:last-child td{border-bottom:none}
+td.ltr,th.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px}
+.chip{display:inline-block;padding:2px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.fail{background:var(--rose-soft);color:var(--rose)}
+.chip.pass{background:var(--green-soft);color:var(--green)}
+.chip.nt{background:var(--slate-soft);color:var(--slate)}
+.chip.crit{background:var(--rose-soft);color:var(--rose)}
+
+/* ===== Callouts ===== */
+.callout{border-radius:14px;padding:18px 22px;margin-bottom:22px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+.callout .ico{font-size:20px;line-height:1.6}
+.callout.danger{background:var(--rose-soft);border:1px solid #f6cfdd;color:#9f1239}
+.callout.success{background:var(--green-soft);border:1px solid #b9e9d8;color:#0c6b52}
+.callout.info{background:var(--primary-soft);border:1px solid #c9d6ff;color:#2b3f8f}
+
+/* ===== Recommendations ===== */
+.rec{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 3px 10px rgba(30,41,74,.04)}
+.rec .pr{min-width:48px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.rec .pr.p0{background:var(--rose)}
+.rec .pr.p1{background:var(--amber)}
+.rec .pr.p2{background:var(--slate)}
+.rec h4{font-size:16px;font-weight:800;margin-bottom:4px}
+.rec p{font-size:14px;color:#4a5266;line-height:1.9}
+
+/* ===== Timeline ===== */
+.timeline{position:relative;padding-right:30px}
+.timeline::before{content:"";position:absolute;right:9px;top:8px;bottom:8px;width:3px;background:linear-gradient(180deg,var(--primary),var(--green));border-radius:2px}
+.phase{position:relative;margin-bottom:22px}
+.phase .node{position:absolute;right:-30px;top:16px;width:21px;height:21px;border-radius:50%;background:#fff;border:5px solid var(--pc,var(--primary));z-index:2}
+.phase-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:0 3px 12px rgba(30,41,74,.05)}
+.phase-card h4{font-size:16.5px;font-weight:800;margin-bottom:8px}
+.phase-card p{font-size:14px;color:#4a5266;line-height:1.9}
+.phase-card .goal{margin-top:10px;background:var(--pc-soft,var(--primary-soft));border-radius:10px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--pc-t,var(--primary-dark));display:inline-block}
+
+/* ===== Final ===== */
+.final{background:radial-gradient(600px 260px at 15% 0%,rgba(59,91,253,.4),transparent 60%),linear-gradient(135deg,#141a2e,#25335f);color:#fff;border-radius:var(--radius);padding:38px 36px;text-align:center}
+.final p{color:#c9d4f2;font-size:15.5px;line-height:2.2;max-width:840px;margin:0 auto}
+footer{text-align:center;padding:30px 20px 40px;color:var(--ink-soft);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
+ul.nice{list-style:none}
+ul.nice li{padding:6px 32px 6px 0;position:relative;color:#3d4557}
+ul.nice li::before{content:"";position:absolute;right:10px;top:18px;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--primary),#6f8bff)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge-row">
+      <div class="badge">📊 گزارش مدیریتی تست و ارزیابی محصول</div>
+      <div class="badge">بازه: ۱۵ آبان تا ۲۸ آذر ۱۴۰۵</div>
+      <div class="badge crit">وضعیت کلی: نیازمند اصلاح اساسی — آماده‌سازی نسخه: پایین</div>
+    </div>
+    <h1>گزارش وضعیت تست و ارزیابی محصول Conversational BI</h1>
+    <div class="sub">Conversational BI — Test &amp; Evaluation Status Report</div>
+    <div class="status-strip">
+      <div class="st"><div class="k">سناریوهای تعریف‌شده</div><div class="v">۴۱</div></div>
+      <div class="st"><div class="k">تست‌های اجراشده</div><div class="v">۲۲</div></div>
+      <div class="st"><div class="k">نرخ موفقیت</div><div class="v bad">۱۴٪</div></div>
+      <div class="st"><div class="k">زمان صرف‌شده</div><div class="v">≈ ۱۵ ساعت</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= KPI ================= -->
+<div class="kpis" style="margin-top:-34px;padding-top:0">
+  <div class="kpi k-blue"><div class="num">۴۱</div><div class="lbl">سناریوی تعریف‌شده در سند تست</div></div>
+  <div class="kpi k-blue"><div class="num">۲۲</div><div class="lbl">تست اجراشده (پوشش ۵۴٪)</div></div>
+  <div class="kpi k-rose"><div class="num">۱۶</div><div class="lbl">ناموفق (۷۳٪)</div></div>
+  <div class="kpi k-green"><div class="num">۳</div><div class="lbl">موفق (۱۴٪)</div></div>
+  <div class="kpi k-slate"><div class="num">۳</div><div class="lbl">تست‌نشده / نیازمند بازآزمایی</div></div>
+  <div class="kpi k-amber"><div class="num">۰ از ۴</div><div class="lbl">سناریوی Critical اجراشده</div></div>
+</div>
+
+<!-- ================= 1. Executive Summary ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num blue">۱</div>
+    <h2>خلاصه مدیریتی <span class="en">Executive Summary</span></h2>
+  </div>
+  <div class="card">
+    <div class="callout danger">
+      <span class="ico">🚨</span>
+      <span><b>جمع‌بندی:</b> محصول در وضعیت فعلی <b>برای ارائه به مشتری آماده نیست</b>. مسئله اصلی نه در معماری، بلکه در <b>صحت تولید کوئری و دقت نتایج عددی</b> است — در ۹ مقایسه انجام‌شده با مقدار مرجع، <b>حتی یک خروجی صحیح</b> ارائه نشد و انحراف اعداد از ۶ تا بیش از ۲۰۰ برابر بوده است.</span>
+    </div>
+    <p>در بازه ۱۵ آبان تا ۲۸ آذر ۱۴۰۵، حدود ۱۵ ساعت آزمون ساختاریافته روی محصول Conversational BI انجام شد. از ۴۱ سناریوی تعریف‌شده در سند تست، ۲۲ مورد اجرا شد که <b>۱۶ مورد ناموفق (۷۳٪)</b>، ۳ مورد موفق و ۳ مورد نیازمند بازآزمایی بودند.</p>
+    <p>تحلیل لاگ خطاها یک الگوی روشن و <b>قابل‌حل</b> نشان می‌دهد: بیشترین خطاها به‌جای پراکندگی تصادفی، از سه ریشه تکراری ناشی می‌شوند — استفاده از COUNT به‌جای SUM، عدم اعمال فیلترهای سال/شرکت، و انتخاب جدول یا فیلد اشتباه. این یعنی با اصلاح متمرکز روی منطق تولید کوئری، بخش عمده خطاها قابل رفع است.</p>
+    <p>نکته مثبت: تست‌های انتهای آذر نشان می‌دهد مسیر اصلاح اثرگذار بوده — پس از اصلاحات، بارگذاری داده و تشخیص نوع داده که در آبان کاملاً شکست می‌خورد، در ۲۴ آذر <b>موفق</b> ثبت شده است.</p>
+  </div>
+</section>
+
+<!-- ================= 2. Charts ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num blue">۲</div>
+    <h2>وضعیت کلی و تفکیک دسته‌ها <span class="en">Status Overview</span></h2>
+  </div>
+  <div class="card">
+    <div class="charts">
+      <div class="donut-wrap">
+        <div class="donut">
+          <div class="center"><div class="big">۷۳٪</div><div class="small">ناموفق</div></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-soft)">نتیجه ۲۲ تست اجراشده</div>
+      </div>
+      <div class="legend">
+        <div class="lg-item"><span class="sq" style="background:var(--rose)"></span><span class="t">ناموفق (Fail)</span><span class="n" style="color:var(--rose)">۱۶</span><span class="p">۷۳٪</span></div>
+        <div class="lg-item"><span class="sq" style="background:var(--green)"></span><span class="t">موفق (Pass)</span><span class="n" style="color:var(--green)">۳</span><span class="p">۱۴٪</span></div>
+        <div class="lg-item"><span class="sq" style="background:var(--slate)"></span><span class="t">تست‌نشده / نیازمند بازآزمایی</span><span class="n" style="color:var(--slate)">۳</span><span class="p">۱۴٪</span></div>
+      </div>
+    </div>
+    <h3 style="margin:30px 0 18px;font-size:17px">نتایج به تفکیک دسته تست</h3>
+    <div class="catbars">
+      <div class="catrow">
+        <div class="t"><b>Query Generation — تولید کوئری</b><span>۸ تست — ۰٪ موفق</span></div>
+        <div class="stack"><i class="s-fail" style="width:100%"></i></div>
+        <div class="stack-lbl">۸ ناموفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Data Ingestion — بارگذاری داده</b><span>۴ تست</span></div>
+        <div class="stack"><i class="s-fail" style="width:25%"></i><i class="s-pass" style="width:25%"></i><i class="s-nt" style="width:50%"></i></div>
+        <div class="stack-lbl">۱ ناموفق · ۱ موفق · ۲ تست‌نشده</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Data Understanding — درک داده</b><span>۳ تست</span></div>
+        <div class="stack"><i class="s-fail" style="width:66.7%"></i><i class="s-pass" style="width:33.3%"></i></div>
+        <div class="stack-lbl">۲ ناموفق · ۱ موفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Visualization — بصری‌سازی</b><span>۲ تست</span></div>
+        <div class="stack"><i class="s-fail" style="width:50%"></i><i class="s-pass" style="width:50%"></i></div>
+        <div class="stack-lbl">۱ ناموفق · ۱ موفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Dashboard Generation — داشبورد</b><span>۲ تست — ۰٪ موفق</span></div>
+        <div class="stack"><i class="s-fail" style="width:100%"></i></div>
+        <div class="stack-lbl">۲ ناموفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Response Generation — تولید پاسخ</b><span>۲ تست — ۰٪ موفق</span></div>
+        <div class="stack"><i class="s-fail" style="width:100%"></i></div>
+        <div class="stack-lbl">۲ ناموفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Natural Language Understanding — درک زبان</b><span>۱ تست</span></div>
+        <div class="stack"><i class="s-fail" style="width:100%"></i></div>
+        <div class="stack-lbl">۱ ناموفق</div>
+      </div>
+      <div class="catrow">
+        <div class="t"><b>Performance — عملکرد</b><span>۱ تست</span></div>
+        <div class="stack"><i class="s-nt" style="width:100%"></i></div>
+        <div class="stack-lbl">۱ تست‌نشده</div>
+      </div>
+    </div>
+    <div class="callout info" style="margin-top:24px">
+      <span class="ico">📌</span>
+      <span><b>دسته‌های کاملاً تست‌نشده:</b> از ۱۸ دسته سناریو، ۹ دسته (اجرای کوئری، صحت نتایج، مکالمه، تجربه کاربری، پایداری، امنیت، سازگاری، رگرسیون و مدیریت خطای کوئری) عملاً پوشش داده نشده‌اند.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. Root causes ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num red">۳</div>
+    <h2>ریشه‌های اصلی خطا <span class="en">Recurring Failure Patterns</span></h2>
+  </div>
+  <p style="margin-bottom:18px;color:var(--ink-soft);font-size:14.5px">تحلیل لاگ BIN نشان می‌دهد خطاها حول ۶ الگوی تکراری متمرکزند — نه پراکنده و تصادفی:</p>
+  <div class="patterns">
+    <div class="pattern" style="--pc:#e11d48;--pc-soft:#ffe9ee;--pc-t:#9f1239">
+      <span class="cnt">تکرار در ۶+ تست</span>
+      <h4> COUNT به‌جای SUM</h4>
+      <p>در سؤال‌های «عملکرد/مقدار/فروش»، مدل به‌جای جمع مقدار (SUM)، تعداد رکوردها را می‌شمارد (COUNT). مثال: عملکرد ریالی ARC → خروجی ۴۲٬۰۵۵ در برابر مقدار صحیح ۶٬۶۵۰.</p>
+    </div>
+    <div class="pattern" style="--pc:#e11d48;--pc-soft:#ffe9ee;--pc-t:#9f1239">
+      <span class="cnt">تکرار در ۵+ تست</span>
+      <h4> عدم اعمال فیلترها</h4>
+      <p>فیلترهای سال ۱۴۰۵ و شرکت اشاره‌شده در سؤال، در کوئری اعمال نمی‌شوند و کل جدول بدون شرط محاسبه می‌شود؛ نتیجه اعدادی چند ده برابر بزرگ‌تر از واقعیت.</p>
+    </div>
+    <div class="pattern" style="--pc:#d97706;--pc-soft:#fff4de;--pc-t:#8a6416">
+      <span class="cnt">تکرار در ۴+ تست</span>
+      <h4>انتخاب جدول و فیلد اشتباه</h4>
+      <p>به‌جای جدول فروش، از جدول موجودی کوئری زده می‌شود؛ یا به‌جای فیلد حقوق، فیلد دیگری میانگین می‌گیرد. مدل شناخت کافی از معنای فیلدها ندارد.</p>
+    </div>
+    <div class="pattern" style="--pc:#d97706;--pc-soft:#fff4de;--pc-t:#8a6416">
+      <span class="cnt">۳ تست</span>
+      <h4>عدم پشتیبانی چندشیتی Excel</h4>
+      <p>شیت دوم و بعدی فایل اکسل شناسایی یا قابل انتخاب نیستند و تمام ستون‌ها به‌صورت Text تشخیص داده می‌شوند؛ محاسبات تاریخ و عدد را خراب می‌کند.</p>
+    </div>
+    <div class="pattern" style="--pc:#7c3aed;--pc-soft:#f1ebfd;--pc-t:#5b21b6">
+      <span class="cnt">۲ تست</span>
+      <h4>تولید داشبورد ناقص</h4>
+      <p>به‌جای داشبورد، تنها KPI تولید می‌شود؛ برچسب‌ها و Tooltipها با معیار و بُعد واقعی منطبق نیستند.</p>
+    </div>
+    <div class="pattern" style="--pc:#7c3aed;--pc-soft:#f1ebfd;--pc-t:#5b21b6">
+      <span class="cnt">۳ تست</span>
+      <h4>پاسخ متنی ارائه نشدن</h4>
+      <p>فقط کوئری نمایش داده می‌شود، بدون پاسخ روایی قابل‌فهم. همچنین در سؤال مقایسه‌ای «No entities» خطا داد — ضعف شناسایی موجودیت‌ها.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. Accuracy evidence ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num red">۴</div>
+    <h2>شواهد خطای دقت <span class="en">Result Accuracy Evidence</span></h2>
+  </div>
+  <div class="card">
+    <p>در هیچ‌یک از موارد زیر، خروجی مدل با مقدار مرجع مطابقت ندارد — این جدول جدی‌ترین یافته گزارش برای تصمیم‌گیری مدیریتی است:</p>
+    <table style="margin-top:16px">
+      <thead><tr><th>سؤال کاربر</th><th>خروجی مدل</th><th>مقدار مرجع</th><th>علت خطا در کوئری</th></tr></thead>
+      <tbody>
+        <tr><td>عملکرد ریالی ARC و ARF در ۱۴۰۵</td><td>۳۹٬۰۷۹</td><td>۸٬۱۳۵٬۰۵۳</td><td class="ltr">COUNT(*) به‌جای SUM</td></tr>
+        <tr><td>موجودی کالاها در ۱۴۰۵ (نمودار ستونی)</td><td>۲۴٫۲ تریلیون</td><td>۳٬۴۳۵</td><td class="ltr">SUM روی فیلد اشتباه (Amount)</td></tr>
+        <tr><td>عملکرد ریالی ARC در ۱۴۰۵</td><td>۴۲٬۰۵۵</td><td>۶٬۶۵۰</td><td class="ltr">COUNT(*) بدون فیلتر سال/شرکت</td></tr>
+        <tr><td>عملکرد فروش ریالی ARC در ۱۴۰۵</td><td>۱۸۹٬۵۰۰ تریلیون</td><td>۶٬۶۵۰ میلیارد تومان</td><td class="ltr">SUM بدون فیلتر سال/شرکت</td></tr>
+        <tr><td>تعداد مشتریان ARC در ۱۴۰۵</td><td>۶٬۳۰۷</td><td>۲۳۲</td><td class="ltr">COUNT(ردیف) به‌جای DISTINCT مشتری</td></tr>
+        <tr><td>تعداد مشتریان در ۱۴۰۴</td><td>۱</td><td>۴۷۹</td><td class="ltr">شمارش ستون سال، نه مشتری</td></tr>
+        <tr><td>میانگین حقوق بر اساس جنسیت / سن</td><td>فیلد اشتباه</td><td>—</td><td class="ltr">انتخاب فیلد نادرست</td></tr>
+      </tbody>
+    </table>
+    <div class="callout danger" style="margin-top:18px">
+      <span class="ico">📉</span>
+      <span>دقت نتایج عددی: <b>۰ از ۹ مقایسه صحیح</b> — انحراف اعداد معمولاً بین ۶ تا ۲۰۰+ برابر. برای یک محصول BI که اساس ارزش پیشنهادی‌اش «پاسخ قابل‌اعتماد به زبان طبیعی» است، این بحرانی‌ترین شاخص کیفیت است.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. Strengths ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num green">۵</div>
+    <h2>نقاط قوت و روند مثبت <span class="en">Strengths &amp; Positive Trend</span></h2>
+  </div>
+  <div class="card">
+    <ul class="nice">
+      <li><b>بارگذاری داده CSV/Excel</b> پس از اصلاحات، در تست ۲۴ آذر موفق بود (CBI-020).</li>
+      <li><b>تشخیص نوع داده ستون‌ها</b> که در آبان شکست خورده بود، در ۲۴ آذر موفق ثبت شد (CBI-021) — نشانه اثرگذاری سریع اصلاحات.</li>
+      <li><b>بصری‌سازی نمودار سهم زنان/مردان</b> با اعداد صحیح اجرا شد (CBI-003).</li>
+      <li><b>انتخاب تقریباً مناسب نوع نمودار سری زمانی</b> برای روند ماهانه فروش (یادداشت لاگ BIN).</li>
+      <li><b>صداقت مدل در اعلام محدودیت:</b> وقتی فیلد «month» وجود نداشت، به‌جای پاسخ ساختگی، محدودیت را صریح اعلام کرد.</li>
+      <li><b>ساختار سند تست</b> (۴۱ سناریو در ۱۸ دسته با اولویت‌بندی) حرفه‌ای است و زیرساخت خوبی برای رگرسیون بعدی فراهم می‌کند.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 6. Risks ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num amber">۶</div>
+    <h2>ریسک‌های شناسایی‌شده <span class="en">Risk Assessment</span></h2>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>ریسک</th><th>شدت</th><th>پیامد احتمالی</th></tr></thead>
+      <tbody>
+        <tr><td>ارائه عدد نادرست به مشتری در دمو یا گزارش رسمی</td><td><span class="chip crit">بحرانی</span></td><td>آسیب جدی به اعتبار محصول و سازمان؛ BI با عدد غلط بدتر از BI بدون پاسخ است</td></tr>
+        <tr><td>سناریوهای Critical تست‌نشده (کنترل دسترسی، حفاظت داده، ایمنی کوئری)</td><td><span class="chip crit">بحرانی</span></td><td>افشای داده حساس یا اجرای عملیات غیرمجاز پیش از کشف مشکل</td></tr>
+        <tr><td>عدم پشتیبانی چندشیتی Excel</td><td><span class="chip fail">بالا</span></td><td>محدودیت جدی در آنبوردینگ فایل‌های واقعی مشتریان</td></tr>
+        <tr><td>کندی واردسازی حتی فایل‌های کوچک</td><td><span class="chip fail">بالا</span></td><td>تجربه کاربری ضعیف در جلسات دمو و اولین برخورد مشتری</td></tr>
+        <tr><td>اعتماد کاربر در اولین تعامل از بین می‌رود</td><td><span class="chip fail">بالا</span></td><td>در Conversational BI، خطای اولین پاسخ معمولاً به ترک محصول منجر می‌شود</td></tr>
+        <tr><td>ردیف‌های خالی CBI-023 تا CBI-028 با وضعیت پیش‌فرض Fail</td><td><span class="chip nt">فرایندی</span></td><td>آمار تست آلوده می‌شود و گزارش‌گیری مدیریتی را گمراه می‌کند</td></tr>
+      </tbody>
+    </table>
+    <div class="callout danger">
+      <span class="ico">🔒</span>
+      <span><b>هشدار امنیتی:</b> هیچ‌یک از ۴ سناریوی اولویت Critical سند تست (ایمنی اجرای کوئری، صحت عدد خروجی، کنترل دسترسی، حفاظت از داده) به‌صورت رسمی اجرا نشده است. پیش از هرگونه دموی مشتری‌محور، این موارد باید تکمیل شوند.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. Recommendations ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num blue">۷</div>
+    <h2>پیشنهادها و اقدامات اصلاحی <span class="en">Recommendations</span></h2>
+  </div>
+
+  <div class="rec"><div class="pr p0">P0</div><div>
+    <h4>بازطراحی منطق تولید کوئری — تفکیک «شمارش» از «مجموع/عملکرد»</h4>
+    <p>مسئله اصلی محصول همین‌جاست. مدل باید «عملکرد، فروش، مقدار» را به SUM و «تعداد مشتری، تعداد رکورد» را به COUNT/DISTINCT نگاشت کند. آزمون مجدد همان ۹ سؤال لاگ BIN معیار پذیرش این اقدام است.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p0">P0</div><div>
+    <h4>ساخت لایه معنایی / فراداده فارسی فیلدها</h4>
+    <p>برای هر جدول و ستون، توصیف فارسی (نوع معیار، واحد «ریال/تن/تومان»، جدول فروش یا موجودی) تعریف شود تا مدل جدول و فیلد درست را انتخاب کند. این کار خطاهای «فیلد اشتباه» و «واحد اشتباه» را هم‌زمان رفع می‌کند.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p0">P0</div><div>
+    <h4>اعتبارسنج کوئری پیش از اجرا (Query Sanity Check)</h4>
+    <p>قبل از نمایش نتیجه، بررسی خودکار شود: آیا فیلترهای ذکرشده در سؤال (سال، شرکت) در WHERE موجودند؟ آیا نوع تجمیع با موجودیت سؤال سازگار است؟ سادگی این بررسی، بخش بزرگی از خطاها را پیش از رسیدن به کاربر می‌گیرد.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p0">P0</div><div>
+    <h4>ایجاد Golden Dataset و تست رگرسیون خودکار</h4>
+    <p>۹+ سؤال لاگ BIN به‌همراه پاسخ مرجع، به‌عنوان مجموعه طلایی در CI ثبت شود تا بعد از هر تغییر محصول، دقت به‌صورت خودکار سنجیده شود و خطاهای قبلی برنگردند (سناریوی Regression سند تست).</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p1">P1</div><div>
+    <h4>پشتیبانی کامل چندشیتی Excel و تشخیص نوع داده</h4>
+    <p>شناسایی شیت‌ها، امکان انتخاب شیت دوم به بعد، و تشخیص درست نوع (عدد/تاریخ/متن) — پیش‌نیاز آنبوردینگ فایل‌های واقعی مشتریان.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p1">P1</div><div>
+    <h4>تولید داشبورد واقعی و پاسخ متنی روایی</h4>
+    <p>داشبورد چندجزئی (KPI + نمودار + فیلتر) با برچسب و Tooltip صحیح؛ و برای هر نتیجه، پاسخ متنی مستقیم همراه با تعریف معیار و کوئری — نه نمایش کوئری تنها.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p1">P1</div><div>
+    <h4>اجرای سناریوهای Critical تست‌نشده</h4>
+    <p>کنترل دسترسی، حفاظت از داده حساس و ایمنی اجرای کوئری (جلوگیری از عملیات تغییر/حذف داده) پیش از هر دموی مشتری‌محور تست و مستند شوند.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p1">P1</div><div>
+    <h4>بهبود عملکرد واردسازی و نمایش پیشرفت</h4>
+    <p>زمان واردسازی برای فایل‌های کوچک اندازه‌گیری و بهبود یابد؛ نوار پیشرفت و پیام وضعیت برای فایل‌های بزرگ اضافه شود. حد قابل‌قبول (مثلاً &lt;۳۰ ثانیه برای ۱۰ هزار ردیف) تعیین و پایش شود.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p2">P2</div><div>
+    <h4>انتخاب هوشمند نوع بصری‌سازی و مدیریت زمینه مکالمه</h4>
+    <p>برای «بیشترین X چیست» خروجی تک‌کارت/KPI به‌جای Pie Chart؛ و حفظ زمینه مکالمه برای اصلاح فیلترها بدون تکرار کل سؤال.</p>
+  </div></div>
+
+  <div class="rec"><div class="pr p2">P2</div><div>
+    <h4>اصلاح فرایند ثبت تست</h4>
+    <p>ردیف‌های خالی CBI-023 تا CBI-028 پاکسازی یا تکمیل شوند؛ وضعیت پیش‌فرض «Fail» از قالب حذف شود تا آمار آلوده نشود؛ ستون «Correct output» در شیت BIN برای همه ردیف‌ها الزامی شود.</p>
+  </div></div>
+</section>
+
+<!-- ================= 8. Roadmap ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num green">۸</div>
+    <h2>نقشه راه پیشنهادی <span class="en">Proposed Roadmap</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="phase" style="--pc:#e11d48;--pc-soft:#ffe9ee;--pc-t:#9f1239">
+      <div class="node"></div>
+      <div class="phase-card">
+        <h4>فاز ۱ — اصلاح صحت کوئری و لایه معنایی</h4>
+        <p>تمرکز انحصاری روی سه اقدام P0: منطق SUM/COUNT، لایه فراداده فارسی، اعتبارسنج کوئری. تست مجدد ۹ سؤال مجموعه طلایی + تکمیل سناریوهای Result Accuracy.</p>
+        <div class="goal">🎯 هدف: دقت نتایج روی مجموعه طلایی بالای ۹۰٪</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#d97706;--pc-soft:#fff4de;--pc-t:#8a6416">
+      <div class="node"></div>
+      <div class="phase-card">
+        <h4>فاز ۲ — تجربه کاربری داده: چندشیتی، داشبورد، پاسخ متنی</h4>
+        <p>پشتیبانی کامل Excel چندشیتی، تولید داشبورد واقعی، پاسخ روایی و بهبود واردسازی.</p>
+        <div class="goal">🎯 هدف: موفقیت ۸۰٪+ سناریوهای Data Ingestion و Dashboard</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#3b5bfd;--pc-soft:#e8edff;--pc-t:#2b3f8f">
+      <div class="node"></div>
+      <div class="phase-card">
+        <h4>فاز ۳ — امنیت، عملکرد و پوشش کامل تست</h4>
+        <p>اجرای تمام ۴۱ سناریو از جمله ۴ سناریوی Critical، رگرسیون خودکار در CI، پایداری و عملکرد.</p>
+        <div class="goal">🎯 هدف: پوشش ۱۰۰٪ سناریوها + نرخ موفقیت کلی بالای ۸۰٪</div>
+      </div>
+    </div>
+    <div class="phase" style="--pc:#059669;--pc-soft:#e2f8f1;--pc-t:#0c6b52">
+      <div class="node"></div>
+      <div class="phase-card">
+        <h4>فاز ۴ — آماده‌سازی پایلوت</h4>
+        <p>اجرای دمو با داده واقعی مشتری منتخب، جمع‌آوری بازخورد و تعیین معیارهای Go/No-Go برای عرضه.</p>
+        <div class="goal">🎯 هدف: پایلوت موفق با داده واقعی و رضایت ذی‌نفع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. Conclusion ================= -->
+<section>
+  <div class="sec-head">
+    <div class="sec-num blue">۹</div>
+    <h2>جمع‌بندی <span class="en">Conclusion</span></h2>
+  </div>
+  <div class="final">
+    <p>محصول Conversational BI در مرحله ارزیابی داخلی قرار دارد و <b style="color:#fff">آماده ارائه به مشتری نیست</b>؛ اما وضعیت امیدوارکننده است، چون خطاها به‌جای پراکندگی، از سه ریشه مشخص و قابل‌حل ناشی می‌شوند و روند اصلاحات انتهای آذر نشان داده که تیم توسعه می‌تواند سریع اثر بگذارد.</p>
+    <p style="margin-top:14px">توصیه مدیریتی: تمرکز دو اسپرینت آینده صرفاً روی <b style="color:#fff">صحت تولید کوئری و لایه معنایی</b> شود و تا رسیدن دقت نتایج به آستانه ۹۰٪، هیچ دموی مشتری‌محوری انجام نشود.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div>📄 گزارش مدیریتی تست و ارزیابی محصول Conversational BI — تهیه‌شده از داده‌های شیت‌های Test Cases، Testscenario، BIN و timesheet</div>
+  <div style="margin-top:4px">بازه ارزیابی: ۱۵ آبان تا ۲۸ آذر ۱۴۰۵ · مجموع زمان آزمون: ≈ ۱۵ ساعت</div>
+</footer>
+</body>
+</html>
